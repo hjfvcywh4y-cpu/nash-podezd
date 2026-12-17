@@ -248,6 +248,9 @@ figcaption { font-size: 1.43vw; color: var(--gold); margin-top: 1.4em; font-weig
 .discussion h2 { margin: 0 0 .32em -.05em; font-size: 2.91em; white-space: nowrap }
 .discussion p { max-width: 31em; text-wrap: pretty }
 .themes { margin: 1.87em 0 1.6em; border-bottom: 1px solid #abb8a87d }
+.themes h3 { margin: 0 0 .55em; font-size: max(1.17em,18px); line-height: 1.3; font-weight: 620; letter-spacing: -.015em; text-wrap: balance }
+.themes .reading-note { margin: 0 0 1.22em; font-size: max(.88em,16px); line-height: 1.5; color: #e8e3d8 }
+.themes summary { scroll-margin-top: 1em }
 details { border-top: 1px solid #abb8a87d }
 summary {
   display: flex; align-items: center; justify-content: space-between; gap: .8em;
