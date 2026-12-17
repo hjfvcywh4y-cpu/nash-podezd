@@ -196,7 +196,7 @@ h1 { margin-left: -.032em; font-size: 6.18em; line-height: .76; letter-spacing: 
 .history { width: 36.3vw; position: relative; z-index: 1 }
 .history,.discussion { font-size: 1.68vw; line-height: 1.4; font-weight: 450; letter-spacing: -.006em }
 h2 { line-height: 1.18; letter-spacing: -.043em }
-.history h2 { font-size: 2.77em; margin: 0 0 .47em -.23em; white-space: nowrap }
+.history h2 { font-size: 2.32em; margin: 0 0 .47em -.23em; text-wrap: balance }
 .history h2 .accent { padding-inline: .04em }
 .history p + p { margin-top: 1.08em }
 .evening { min-height: 33.8vw; margin-top: -1.7vw; padding: 5.8vw 0 6.9vw }
@@ -208,7 +208,7 @@ blockquote { font: italic 400 3.02vw/1.26 Lora, Georgia, serif; letter-spacing: 
 figcaption { font-size: 1.43vw; color: var(--gold); margin-top: 1.4em; font-weight: 500 }
 @media (max-width: 980px) {
   .history,.discussion { font-size: 1.85vw }
-  .history h2 { font-size: 2.43em }
+  .history h2 { font-size: 2.25em }
   .history { width: 38.5vw }
   .yard { padding-right: 4.5vw }
   figcaption { font-size: 1.7vw }
@@ -220,7 +220,7 @@ figcaption { font-size: 1.43vw; color: var(--gold); margin-top: 1.4em; font-weig
   .yard-photo::after { background: linear-gradient(180deg,var(--night),transparent 14%,transparent 66%,var(--night)) }
   .history,.discussion { width: auto; margin: 0 var(--gutter); font-size: clamp(17px,3.8vw,25px); line-height: 1.5 }
   .history { margin-top: -1.8vw; padding: 0 1.2vw }
-  .history h2 { font-size: 9.2vw; margin-bottom: .57em; margin-left: -.18em }
+  .history h2 { font-size: 8.7vw; margin-bottom: .57em; margin-left: -.18em }
   .history p + p { margin-top: .85em }
   .evening { padding: 19vw 0 59vw; margin-top: 1vw }
   .porch { inset: 0; mask-image: linear-gradient(180deg,transparent 1%,black 34%,black 88%,transparent) }
