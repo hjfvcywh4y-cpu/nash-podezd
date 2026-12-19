@@ -6,4 +6,8 @@
     <image:image><image:loc>https://nashpodezd.ru/images/cover.jpg</image:loc></image:image>
     <image:image><image:loc>https://nashpodezd.ru/images/share.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://nashpodezd.ru/book-club.pdf</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
 </urlset>
