@@ -268,7 +268,7 @@ summary::after {
 details[open] summary::after { transform: rotate(45deg) }
 details[open] summary { color: var(--gold) }
 @media (hover:hover) { summary:hover { color: var(--gold) } }
-.excerpt { font-size: max(.84em,16px); line-height: 1.53; color: #e8e3d8; padding: .1em 1.38em 1.4em .25em }
+.excerpt { font-size: max(.84em,16px); line-height: 1.53; color: #e8e3d8; padding: .8em 1.38em 1.4em .25em }
 .excerpt p + p { margin-top: .82em }
 details[open] .excerpt { animation: unfurl .43s ease-out both }
 @keyframes unfurl { from { opacity: 0; transform: translateY(-7px) } }
@@ -278,13 +278,44 @@ details[open] .excerpt { animation: unfurl .43s ease-out both }
   details[open]::details-content { height: auto }
 }
 .discussion .read { min-height: 2.83em }
-.support { margin-top: clamp(36px,4vw,85px); scroll-margin-top: 1.5rem }
-.support .recovery-note {
-  max-width: 24em; font-family: var(--serif); font-size: clamp(22px,1.27em,42px);
-  line-height: 1.48; text-wrap: balance;
+.source-note { color: var(--gold); font-weight: 500 }
+/* Подборка и адреса сообществ */
+.reading-guide, .support {
+  margin: 0 4.9vw;
+  font-size: clamp(17px,1.42vw,28px);
+  line-height: 1.55;
 }
-.support h3 { margin: 1.13em 0 .24em; font-size: 1em; font-weight: 640 }
-.support ul { margin: 0; padding: 0; list-style: none; font-size: max(.88em,16px) }
+.reading-guide h2 {
+  font-size: clamp(42px,4.7vw,100px); scroll-margin-top: 1em;
+  text-wrap: balance;
+}
+.book-list, .support {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: 6vw;
+}
+.book-list {
+  margin: clamp(32px,3.8vw,85px) 0 0; padding: 0; list-style: none;
+  row-gap: clamp(32px,4.4vw,95px); color: #e8e3d8;
+}
+.book-list li {
+  border-top: 1px solid #abb8a87d; padding-top: 1.55em;
+  text-wrap: pretty; break-inside: avoid;
+}
+.book-list h3 {
+  margin: 0 0 .45em; font-size: 1.42em; line-height: 1.25;
+  font-weight: 580; letter-spacing: -.025em; color: var(--paper); text-wrap: balance;
+}
+.book-list .byline { margin-bottom: .78em; color: var(--gold); font-weight: 550; text-wrap: balance }
+.support {
+  margin-top: clamp(52px,6.6vw,134px); padding: clamp(48px,6.4vw,125px) 0;
+  border-top: 1px solid #abb8a87d; align-items: center; scroll-margin-top: 1.5rem;
+}
+.support .recovery-note {
+  max-width: 20em; font-family: var(--serif); font-size: clamp(23px,2.4vw,52px);
+  letter-spacing: -.025em; line-height: 1.46; text-wrap: balance;
+}
+.support h2 { margin: 0 0 .42em; font-size: 1.4em; line-height: 1.28 }
+.support ul { margin: 0; padding: 0; list-style: none }
 .support a {
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .23em;
@@ -312,17 +343,24 @@ footer {
   .themes { margin: 1.55em 0 1.85em }
   .excerpt { padding-right: .4em; font-size: max(.91em,16px) }
   .discussion .read { min-height: 3.2em; display: flex; width: fit-content }
+  .reading-guide, .support { margin-inline: var(--gutter); font-size: clamp(16px,3.56vw,22px) }
+  .reading-guide h2 { font-size: min(8vw,60px) }
+  .book-list, .support { grid-template-columns: minmax(0,1fr); row-gap: 1.85em }
+  .book-list li { padding-top: 1.65em }
+  .book-list h3 { font-size: 1.33em }
+  .support .recovery-note { font-size: clamp(21px,5.55vw,39px) }
+  .support h2 { font-size: 1.5em }
   footer { margin: 0 var(--gutter); font-size: clamp(12px,2.4vw,16px); gap: .8em 2em }
 }
 @media (max-width: 500px) { footer { flex-direction: column; gap: .9em; font-size: 13px } }
-/* На странице без JavaScript текст виден сразу. */
-@media (prefers-reduced-motion:no-preference) {
-  .awaiting { opacity: 0; transform: translate3d(0,22px,0) }
-  .revealed { transition: opacity .88s ease, transform 1.05s cubic-bezier(.2,.7,.25,1) }
+/* Текст доступен до прокрутки и при выключенном JavaScript. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes reveal { from { opacity: .14; transform: translate3d(0,22px,0) } }
+  .revealed { animation: reveal .88s cubic-bezier(.2,.7,.25,1) }
+  .revealed:focus-within, .revealed:target { transform: none !important; opacity: 1 !important }
 }
 @media print {
   .down,.audio { display: none }
-  .awaiting { opacity: 1; transform:none }
 }
 
 .notice { width: 100%; margin-top: .1em; color: #b0bfba; font-size: clamp(13px,1vw,18px); font-weight:400; line-height: 1.5; text-wrap: pretty }

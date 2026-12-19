@@ -8,6 +8,14 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const reveals = [...document.querySelectorAll('[data-reveal]')];
 const themes = document.querySelector('.themes');
 
+// Показываем ответ, если читатель открыл ссылку прямо на вопрос.
+function showLinkedAnswer() {
+  const question = themes.querySelector('summary:target');
+  if (question) question.closest('details').open = true;
+}
+window.addEventListener('hashchange', showLinkedAnswer);
+showLinkedAnswer();
+
 down.hidden = false;
 down.addEventListener('click', () => {
   document.querySelector('.memory').scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth' });
@@ -45,7 +53,6 @@ function initMotion() {
     hall.style.removeProperty('transform');
     hero.style.removeProperty('--shade');
     for (const scene of scenes) scene.style.removeProperty('--parallax');
-    for (const text of reveals) text.classList.remove('awaiting');
     return;
   }
   if ('IntersectionObserver' in window) {
@@ -53,20 +60,16 @@ function initMotion() {
       for (const item of items) {
         if (!item.isIntersecting) continue;
         item.target.classList.add('revealed');
-        item.target.classList.remove('awaiting');
         observer.unobserve(item.target);
       }
-    }, {rootMargin:'0px 0px -6% 0px'});
+    }, {rootMargin:'0px 0px 12px 0px'});
     for (const text of reveals) {
       if (text.getBoundingClientRect().top < innerHeight || text.classList.contains('revealed')) continue;
-      text.classList.add('awaiting');
       observer.observe(text);
     }
   }
   requestDraw();
 }
-document.addEventListener('focusin', e => e.target.closest('[data-reveal]')?.classList.remove('awaiting'));
-window.addEventListener('beforeprint',()=>reveals.forEach(el=>el.classList.remove('awaiting')));
 window.addEventListener('scroll',requestDraw,{passive:true});
 window.addEventListener('resize',requestDraw);
 window.addEventListener('pageshow',requestDraw);
